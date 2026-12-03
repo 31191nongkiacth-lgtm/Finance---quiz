@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinForest — แบบประเมินแนวโน้มการใช้เงินและความรู้ด้านการออม (12 ข้อ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-forest-950: #050f0a;
+      --bg-forest-900: #081811;
+      --bg-forest-850: #0c2218;
+      --card-surface: rgba(13, 36, 25, 0.78);
+      --card-surface-strong: #0e291c;
+      --card-elevated: rgba(20, 54, 38, 0.85);
+      --border-emerald: rgba(52, 211, 153, 0.22);
+      --border-emerald-strong: rgba(52, 211, 153, 0.55);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #7aa894;
+      --emerald-500: #10b981;
+      --emerald-400: #34d399;
+      --emerald-300: #6ee7b7;
+      --teal-accent: #14b8a6;
+      --amber-warn: #fbbf24;
+      --rose-alert: #fb7185;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(167, 243, 208, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(6, 78, 59, 0.45) 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-forest-950) 0%, var(--bg-forest-900) 52%, #06130d 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 64px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Top Header & Progress */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(10, 28, 20, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-pill {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--border-emerald);
+      color: var(--emerald-300);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid rgba(52, 211, 153, 0.14);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald-500), var(--emerald-300));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      margin-top: 18px;
+      background: linear-gradient(145deg, rgba(16, 48, 33, 0.92), rgba(8, 25, 17, 0.95));
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--radius-xl);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald-300);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.4rem, 3.2vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .meta-box {
+      background: rgba(5, 18, 12, 0.58);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+    }
+
+    .meta-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .meta-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--emerald-300);
+      margin-top: 2px;
+    }
+
+    /* Section Headers */
+    .section-block {
+      margin-top: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      color: var(--emerald-300);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--border-emerald);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--card-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .q-card.answered {
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+
+    .q-card.missing {
+      border-color: rgba(251, 113, 133, 0.75);
+      box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.18);
+    }
+
+    .q-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--emerald-400);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .options-inline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 19, 13, 0.68);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .option-label:hover {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .option-label input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 2px;
+      border-radius: 50%;
+      border: 2px solid var(--emerald-400);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .option-label input[type="radio"]:checked {
+      border-color: var(--emerald-300);
+      background: var(--emerald-500);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .option-label input[type="radio"]:checked::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #04120b;
+    }
+
+    .option-label.selected {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--emerald-400);
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    /* Conditional Follow-up for Q4 */
+    .followup-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px dashed rgba(52, 211, 153, 0.55);
+      display: none;
+    }
+
+    .followup-box.active {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .followup-label {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--emerald-300);
+      margin-bottom: 8px;
+    }
+
+    textarea.answer-input {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 12px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(4, 14, 10, 0.85);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 12px 14px;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea.answer-input:focus {
+      border-color: var(--emerald-400);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Submit & Lock Controls */
+    .action-panel {
+      margin-top: 22px;
+      background: var(--card-surface-strong);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .alert-box {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.5);
+      color: #fecdd3;
+      font-size: 0.92rem;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .lock-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--emerald-300);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .lock-banner.show {
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border-radius: 14px;
+      padding: 13px 20px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #03130b;
+      flex: 1;
+      min-width: 220px;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border-color: var(--border-emerald);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Evaluation Result Section */
+    .result-section {
+      display: none;
+      margin-top: 26px;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .result-section.show {
+      display: block;
+    }
+
+    .result-hero {
+      background: linear-gradient(145deg, rgba(16, 56, 38, 0.95), rgba(7, 24, 16, 0.97));
+      border: 1px solid var(--border-emerald-strong);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .score-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(52, 211, 153, 0.18);
+    }
+
+    .score-chip {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--emerald-300);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .eval-card {
+      background: var(--card-surface);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .eval-card h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--emerald-300);
+      margin-bottom: 10px;
+    }
+
+    .eval-body {
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+
+    .closing-note {
+      margin-top: 14px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.14);
+      border-left: 4px solid var(--emerald-400);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .sync-status {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    fieldset.quiz-locked {
+      border: none;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 10px 12px;
+      }
+      .q-card, .hero-card, .eval-card, .action-panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.5 3 4 6.5 4 11C4 16.2 12 21 12 21C12 21 20 16.2 20 11C20 6.5 16.5 3 12 3Z" fill="#ecfdf5" fill-opacity="0.92"/>
+            <path d="M12 7V16M9 11.5L12 8.5L15 11.5" stroke="#064e3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">FinForest Assessment</div>
+          <div class="brand-sub">แนวโน้มการใช้เงิน &amp; ความรู้ด้านการออม</div>
+        </div>
+      </div>
+      <div class="progress-pill" id="progressText">ตอบแล้ว 0 / 12 ข้อ</div>
+    </header>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-badge">● โหมดประเมิน 1 รอบต่อการส่ง 1 ครั้ง</div>
+      <h1 class="hero-title">สำรวจแนวโน้มการใช้เงินและความรู้ด้านการออม</h1>
+      <p class="hero-desc">
+        ตอบคำถามทั้งหมด 12 ข้อ เพื่อให้ AI ประเมินแนวโน้มการใช้เงินและความสอดคล้องกับความรู้ด้านการออมเงินของคุณแบบเฉพาะบุคคล
+        เมื่อกดส่งแล้วระบบจะล็อกการส่งซ้ำในรอบนั้นทันที หากต้องการทำใหม่สามารถกดปุ่มเริ่มรอบใหม่ได้ครับ
+      </p>
+      <div class="hero-meta">
+        <div class="meta-box">
+          <div class="meta-label">โครงสร้างแบบสอบถาม</div>
+          <div class="meta-value">12 ข้อ (3 ส่วน)</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">คะแนนความรู้การออม</div>
+          <div class="meta-value">เต็ม 5 คะแนน (ข้อ 8–12)</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">เงื่อนไขการส่งคำตอบ</div>
+          <div class="meta-value">1 ครั้ง / 1 รอบการทำ</div>
+        </div>
+      </div>
+    </section>
+
+    <form id="quizForm" novalidate>
+      <fieldset id="quizFieldset" style="border: none;">
+        <!-- ส่วนที่ 1 -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">ส่วนที่ 1: ข้อมูลทั่วไป</h2>
+            <span class="section-tag">ข้อ 1–2</span>
+          </div>
+
+          <div class="q-card" id="card-q1">
+            <div class="q-num">คำถามที่ 1</div>
+            <div class="q-text">เพศ</div>
+            <div class="options-inline">
+              <label class="option-label" data-q="q1">
+                <input type="radio" name="q1" value="ชาย" required />
+                <span class="option-text">ชาย</span>
+              </label>
+              <label class="option-label" data-q="q1">
+                <input type="radio" name="q1" value="หญิง" required />
+                <span class="option-text">หญิง</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="q-card" id="card-q2">
+            <div class="q-num">คำถามที่ 2</div>
+            <div class="q-text">ระดับชั้น</div>
+            <div class="options-inline">
+              <label class="option-label" data-q="q2">
+                <input type="radio" name="q2" value="ม.4" required />
+                <span class="option-text">ม.4</span>
+              </label>
+              <label class="option-label" data-q="q2">
+                <input type="radio" name="q2" value="ม.5" required />
+                <span class="option-text">ม.5</span>
+              </label>
+              <label class="option-label" data-q="q2">
+                <input type="radio" name="q2" value="ม.6" required />
+                <span class="option-text">ม.6</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ส่วนที่ 2 -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">ส่วนที่ 2: แนวโน้มในการใช้เงิน</h2>
+            <span class="section-tag">ข้อ 3–7</span>
+          </div>
+
+          <div class="q-card" id="card-q3">
+            <div class="q-num">คำถามที่ 3</div>
+            <div class="q-text">เมื่อได้รับค่าขนมหรือเงินใช้จ่ายประจำวัน คุณมักจัดการอย่างไร?</div>
+            <div class="options-grid" id="options-q3"></div>
+          </div>
+
+          <div class="q-card" id="card-q4">
+            <div class="q-num">คำถามที่ 4</div>
+            <div class="q-text">ถ้ามีโปรเติมเกมหรือโปรซื้อของลดราคา แล้วตัวเราอยากได้มากๆ ของราคา 39 บาท แล้วเรามีเงินติดตัวอยู่ 40 บาท เราจะซื้อไหม?</div>
+            <div class="options-inline">
+              <label class="option-label" data-q="q4">
+                <input type="radio" name="q4" value="Yes" required />
+                <span class="option-text">Yes</span>
+              </label>
+              <label class="option-label" data-q="q4">
+                <input type="radio" name="q4" value="No" required />
+                <span class="option-text">No</span>
+              </label>
+            </div>
+
+            <div class="followup-box" id="q4FollowupBox">
+              <label class="followup-label" for="q4FollowupInput">
+                แล้วถ้าในอีก 2 วันปากกาหมึกหมดแล้วต้องจดงานส่งครูหล่ะ แล้วเพื่อนไม่มีให้ยืมด้วย คุณจะทำอย่างไร?
+              </label>
+              <textarea
+                id="q4FollowupInput"
+                class="answer-input"
+                placeholder="พิมพ์แนวทางที่คุณจะรับมือหรือแก้ไขสถานการณ์นี้..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="q-card" id="card-q5">
+            <div class="q-num">คำถามที่ 5</div>
+            <div class="q-text">คุณมีการจดบันทึกรายรับ-รายจ่าย หรือติดตามการใช้เงินของตนเองบ่อยแค่ไหน?</div>
+            <div class="options-grid" id="options-q5"></div>
+          </div>
+
+          <div class="q-card" id="card-q6">
+            <div class="q-num">คำถามที่ 6</div>
+            <div class="q-text">เวลาไปเที่ยว กินข้าว หรือเข้าสังคมกับเพื่อน คุณมีแนวโน้มใช้เงินอย่างไร?</div>
+            <div class="options-grid" id="options-q6"></div>
+          </div>
+
+          <div class="q-card" id="card-q7">
+            <div class="q-num">คำถามที่ 7</div>
+            <div class="q-text">เมื่ออยากได้ของชิ้นใหญ่หรือของที่ราคาสูงกว่าค่าขนมปกติ คุณมักทำอย่างไร?</div>
+            <div class="options-grid" id="options-q7"></div>
+          </div>
+        </div>
+
+        <!-- ส่วนที่ 3 -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">ส่วนที่ 3: ความรู้ความเข้าใจในการออม</h2>
+            <span class="section-tag">ข้อ 8–12 (คะแนนเต็ม 5)</span>
+          </div>
+
+          <div class="q-card" id="card-q8">
+            <div class="q-num">คำถามที่ 8</div>
+            <div class="q-text">แนวคิด "ออมก่อนใช้" หมายถึงอะไร?</div>
+            <div class="options-grid" id="options-q8"></div>
+          </div>
+
+          <div class="q-card" id="card-q9">
+            <div class="q-num">คำถามที่ 9</div>
+            <div class="q-text">"เงินสำรองฉุกเฉิน" มีไว้เพื่อวัตถุประสงค์ใดเป็นหลัก?</div>
+            <div class="options-grid" id="options-q9"></div>
+          </div>
+
+          <div class="q-card" id="card-q10">
+            <div class="q-num">คำถามที่ 10</div>
+            <div class="q-text">หากเกิด "เงินเฟ้อ" สูงขึ้น จะส่งผลต่อการเก็บเงินสดไว้นาน ๆ อย่างไร?</div>
+            <div class="options-grid" id="options-q10"></div>
+          </div>
+
+          <div class="q-card" id="card-q11">
+            <div class="q-num">คำถามที่ 11</div>
+            <div class="q-text">แนวคิดการแบ่งสัดส่วนเงินแบบ 50/30/20 มักหมายถึงการแบ่งเงินออกเป็น 3 ส่วนใด?</div>
+            <div class="options-grid" id="options-q11"></div>
+          </div>
+
+          <div class="q-card" id="card-q12">
+            <div class="q-num">คำถามที่ 12</div>
+            <div class="q-text">โดยทั่วไป ความสัมพันธ์ระหว่าง "ความเสี่ยง" กับ "ผลตอบแทน" ในการออมหรือการลงทุนเป็นอย่างไร?</div>
+            <div class="options-grid" id="options-q12"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="action-panel">
+        <div class="alert-box" id="alertBox"></div>
+        <div class="lock-banner" id="lockBanner">
+          ระบบได้บันทึกและประมวลผลสำหรับรอบการทำแบบทดสอบนี้เรียบร้อยแล้ว (จำกัด 1 ครั้งต่อการทำ 1 รอบ) หากต้องการทำใหม่กรุณากดปุ่ม "เริ่มทำแบบทดสอบรอบใหม่"
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            ส่งคำตอบและให้ AI ประเมินผล
+          </button>
+          <button type="button" class="btn btn-secondary" id="sampleBtn">
+            กรอกตัวอย่าง
+          </button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">
+            เริ่มทำแบบทดสอบรอบใหม่
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <section class="result-section" id="resultSection" aria-live="polite">
+      <div class="result-hero">
+        <div class="hero-badge">✓ ผลการประเมินจาก AI</div>
+        <h2 style="font-size: 1.35rem; color: #ffffff;">สรุปผลการประเมินแนวโน้มการใช้เงินและความรู้ด้านการออม</h2>
+        <div class="score-summary">
+          <div id="profileSummary" style="color: var(--text-secondary); font-size: 0.94rem;"></div>
+          <div class="score-chip" id="scoreChip">คะแนนความรู้การออม: 0 / 5</div>
+        </div>
+        <div class="sync-status" id="syncStatus"></div>
+      </div>
+
+      <div class="eval-card">
+        <h3>1. การประเมินแนวโน้มในการใช้เงิน</h3>
+        <div class="eval-body" id="spendingEvalText"></div>
+      </div>
+
+      <div class="eval-card">
+        <h3>2. ความรู้ทางด้านการออมเงินและความสอดคล้องกับแนวโน้มการใช้เงิน</h3>
+        <div class="eval-body" id="savingsEvalText"></div>
+        <div class="closing-note" id="mandatoryClosingText">
+          การออมที่ดีจะขึ้นอยู่กับวินัยทางการเงินของบุคคลนั้น ๆ และความจำเป็นในการใช้เงินของแต่ละบุคคล
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ตั้งค่า URL ของ Google Apps Script Web App หากต้องการบันทึกข้อมูลลง Google Sheets
+    const GOOGLE_SCRIPT_URL = "";
+    // ตั้งค่า Gemini API Key หากต้องการเรียก Gemini API โดยตรง (เว้นว่างไว้เพื่อใช้ระบบประเมินในตัวอัตโนมัติ)
+    const GEMINI_API_KEY = "";
+
+    const MANDATORY_CLOSING =
+      "การออมที่ดีจะขึ้นอยู่กับวินัยทางการเงินของบุคคลนั้น ๆ และความจำเป็นในการใช้เงินของแต่ละบุคคล";
+
+    const AI_SYSTEM_PROMPT = `คุณคือผู้ช่วยประเมินพฤติกรรมและแนวคิดทางการเงินสำหรับผู้ทำแบบสอบถาม
+จงประเมินคำตอบของผู้ใช้ 12 ข้อ โดยแบ่งการตอบกลับเป็น 2 ส่วนหลักชัดเจน:
+1. ประเมินแนวโน้มในการใช้เงิน (วิเคราะห์จากข้อ 3-7 รวมถึงคำตอบข้อ 4 กรณีเลือก Yes):
+   - หากมีแนวโน้มใช้เงินเกินตัว ให้เตือนอย่างตรงไปตรงมาแต่สร้างสรรค์
+   - หากมีแนวโน้มที่ดีแต่ยังมีข้อบกพร่อง ให้ช่วยเสริมจุดแข็งและชี้จุดที่ควรอุดช่องโหว่
+   - หากทำได้ดีอยู่แล้ว ให้บอกแนวทางการพัฒนาต่อยอด
+2. ความรู้ทางด้านการออมเงินและความสอดคล้อง (วิเคราะห์จากคะแนนข้อ 8-12 ร่วมกับแนวโน้มการใช้เงินในข้อ 3-7):
+   - ประเมินความสอดคล้องระหว่างความรู้ด้านการออมกับพฤติกรรมการใช้เงินจริง พร้อมให้คำแนะนำที่นำไปใช้ได้จริง
+3. ปิดท้ายด้วยประโยคนี้เสมอทุกครั้ง: "${MANDATORY_CLOSING}"`;
+
+    // ตัวเลือกแรกของแต่ละข้อในส่วนที่ 2 เรียงลำดับตามวินัย (1=ดีมาก -> 4=เสี่ยงสูง)
+    // ตัวเลือกแรกของแต่ละข้อในส่วนที่ 3 คือคำตอบที่ถูกต้อง (isCorrect: true)
+    const QUESTIONS_DATA = {
+      q3: [
+        { text: "แบ่งสัดส่วนค่าใช้จ่ายและเงินออมชัดเจนตั้งแต่ต้น แล้วใช้ตามที่วางแผนไว้", score: 4 },
+        { text: "ใช้จ่ายตามความจำเป็นเป็นหลัก และเหลือเท่าไหร่ค่อยเก็บ", score: 3 },
+        { text: "ใช้เพลินช่วงแรก ๆ ของสัปดาห์/เดือน แล้วช่วงท้ายต้องประหยัดมากหรือขอยืมเพิ่ม", score: 2 },
+        { text: "ใช้ตามอารมณ์หรืออยากได้อะไรก็ซื้อทันที โดยไม่ได้วางแผนล่วงหน้า", score: 1 }
+      ],
+      q5: [
+        { text: "จดสม่ำเสมอเกือบทุกวันและนำมาทบทวน", score: 4 },
+        { text: "จดบ้างเป็นบางครั้ง โดยเฉพาะช่วงที่รู้สึกว่าใช้เงินเยอะ", score: 3 },
+        { text: "นาน ๆ ที หรือกะประมาณเอาในใจเป็นหลัก", score: 2 },
+        { text: "ไม่เคยจดและไม่ค่อยได้นับรวมว่าใช้ไปเท่าไหร่", score: 1 }
+      ],
+      q6: [
+        { text: "ตั้งงบไว้ล่วงหน้าและปฏิเสธหรือเลี่ยงรายการที่เกินงบได้", score: 4 },
+        { text: "พยายามคุมงบ แต่บางครั้งก็เผลอจ่ายเพิ่มตามบรรยากาศกลุ่ม", score: 3 },
+        { text: "มักจ่ายตามเพื่อนเกือบทุกครั้งเพื่อไม่ให้ขัดบรรยากาศหรือตกเทรนด์", score: 2 },
+        { text: "มักเป็นฝ่ายชวนหรือออกค่าใช้จ่ายให้เพื่อนบ่อย ๆ", score: 1 }
+      ],
+      q7: [
+        { text: "วางแผนเก็บเงินเป็นงวด ๆ จนครบตามเป้าแล้วค่อยซื้อ", score: 4 },
+        { text: "เก็บเงินบางส่วนร่วมกับรอโอกาสพิเศษหรือส่วนลด", score: 3 },
+        { text: "พยายามเก็บแต่ไม่ค่อยสำเร็จ และมักเปลี่ยนใจไปซื้ออย่างอื่นก่อน", score: 2 },
+        { text: "หาทางซื้อทันที เช่น ขอเพิ่ม หรือใช้เงินก้อนอื่นโดยไม่ได้ออมล่วงหน้า", score: 1 }
+      ],
+      q8: [
+        { text: "แบ่งเงินออมออกจากเงินทั้งหมดทันทีที่ได้มา แล้วค่อยนำส่วนที่เหลือไปใช้จ่าย", isCorrect: true },
+        { text: "ใช้จ่ายเรื่องจำเป็นให้เสร็จก่อน แล้วค่อยนำเงินที่เหลือปลายเดือนไปออม", isCorrect: false },
+        { text: "เก็บเฉพาะเหรียญหรือแบงก์ย่อยที่เหลือติดกระเป๋าในแต่ละวัน", isCorrect: false },
+        { text: "ซื้อของที่จำเป็นก่อน แล้วค่อยออมเมื่อมีรายได้พิเศษเข้ามา", isCorrect: false }
+      ],
+      q9: [
+        { text: "ใช้เมื่อเกิดเหตุการณ์ไม่คาดคิดหรือจำเป็นเร่งด่วน เช่น เจ็บป่วย ของใช้จำเป็นพัง หรือรายได้สะดุด", isCorrect: true },
+        { text: "ใช้สำหรับซื้อของลดราคาช่วงเทศกาลหรือโปรโมชันพิเศษ", isCorrect: false },
+        { text: "ใช้สำหรับท่องเที่ยวพักผ่อนหรือเลี้ยงฉลองความสำเร็จ", isCorrect: false },
+        { text: "ใช้สำหรับนำไปลงทุนในสินทรัพย์ที่มีความเสี่ยงสูงเพื่อหวังกำไรเร็ว", isCorrect: false }
+      ],
+      q10: [
+        { text: "อำนาจซื้อของเงินลดลง เงินจำนวนเท่าเดิมซื้อสินค้าและบริการได้น้อยลง", isCorrect: true },
+        { text: "มูลค่าของเงินสดเพิ่มขึ้นอัตโนมัติโดยไม่ต้องทำอะไร", isCorrect: false },
+        { text: "ทำให้ราคาสินค้าทุกชนิดลดลงพร้อมกัน", isCorrect: false },
+        { text: "ไม่มีผลใด ๆ ต่อมูลค่าของเงินในอนาคต", isCorrect: false }
+      ],
+      q11: [
+        { text: "ค่าใช้จ่ายจำเป็น (50%) / ความต้องการหรือความบันเทิง (30%) / การออมและการลงทุน (20%)", isCorrect: true },
+        { text: "ค่าอาหาร (50%) / ค่าเดินทาง (30%) / ค่าของใช้ส่วนตัว (20%)", isCorrect: false },
+        { text: "เงินออม (50%) / ค่าใช้จ่ายประจำวัน (30%) / ค่าของขวัญและสังคม (20%)", isCorrect: false },
+        { text: "ค่าเล่าเรียน (50%) / ค่าใช้จ่ายส่วนตัว (30%) / เงินสำรองฉุกเฉิน (20%)", isCorrect: false }
+      ],
+      q12: [
+        { text: "ความเสี่ยงสูงมักมาพร้อมโอกาสรับผลตอบแทนสูง และความเสี่ยงต่ำมักให้ผลตอบแทนต่ำกว่า", isCorrect: true },
+        { text: "ความเสี่ยงสูงจะให้ผลตอบแทนต่ำเสมอเพื่อถ่วงดุลกัน", isCorrect: false },
+        { text: "การออมหรือลงทุนที่ปลอดภัยที่สุดจะให้ผลตอบแทนสูงที่สุดเสมอ", isCorrect: false },
+        { text: "ความเสี่ยงและผลตอบแทนไม่เกี่ยวข้องกันเลย", isCorrect: false }
+      ]
+    };
+
+    let hasSubmittedInCurrentAttempt = false;
+    let renderedOptionsMap = {};
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderDynamicQuestions() {
+      renderedOptionsMap = {};
+      Object.keys(QUESTIONS_DATA).forEach((qKey) => {
+        const container = document.getElementById("options-" + qKey);
+        if (!container) return;
+        container.innerHTML = "";
+        const items = shuffleArray(QUESTIONS_DATA[qKey]);
+        renderedOptionsMap[qKey] = items;
+
+        items.forEach((item, idx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+          label.setAttribute("data-q", qKey);
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = qKey;
+          radio.value = String(idx);
+          radio.dataset.score = item.score !== undefined ? String(item.score) : "";
+          radio.dataset.correct = item.isCorrect ? "true" : "false";
+          radio.dataset.labelText = item.text;
+
+          const span = document.createElement("span");
+          span.className = "option-text";
+          span.textContent = item.text;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          container.appendChild(label);
+        });
+      });
+    }
+
+    function updateFollowupVisibility() {
+      const selectedQ4 = document.querySelector('input[name="q4"]:checked');
+      const followupBox = document.getElementById("q4FollowupBox");
+      if (selectedQ4 && selectedQ4.value === "Yes") {
+        followupBox.classList.add("active");
+      } else {
+        followupBox.classList.remove("active");
+      }
+    }
+
+    function updateSelectionStylesAndProgress() {
+      let answeredCount = 0;
+
+      for (let i = 1; i <= 12; i++) {
+        const qName = "q" + i;
+        const card = document.getElementById("card-" + qName);
+        const labels = document.querySelectorAll('label.option-label[data-q="' + qName + '"]');
+        const checked = document.querySelector('input[name="' + qName + '"]:checked');
+
+        labels.forEach((lbl) => {
+          const input = lbl.querySelector('input[type="radio"]');
+          lbl.classList.toggle("selected", Boolean(input && input.checked));
+        });
+
+        let isComplete = Boolean(checked);
+        if (qName === "q4" && checked && checked.value === "Yes") {
+          const followText = document.getElementById("q4FollowupInput").value.trim();
+          isComplete = followText.length > 0;
+        }
+
+        if (isComplete) {
+          answeredCount++;
+          card.classList.add("answered");
+          card.classList.remove("missing");
+        } else {
+          card.classList.remove("answered");
+        }
+      }
+
+      document.getElementById("progressText").textContent = "ตอบแล้ว " + answeredCount + " / 12 ข้อ";
+      document.getElementById("progressBar").style.width = (answeredCount / 12) * 100 + "%";
+    }
+
+    function collectAnswers() {
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value || "";
+      const q2 = document.querySelector('input[name="q2"]:checked')?.value || "";
+      const q4 = document.querySelector('input[name="q4"]:checked')?.value || "";
+      const q4FollowUp = document.getElementById("q4FollowupInput").value.trim();
+
+      const spendingKeys = ["q3", "q5", "q6", "q7"];
+      let habitScoreSum = 0;
+      const habitDetails = {};
+
+      spendingKeys.forEach((k) => {
+        const checked = document.querySelector('input[name="' + k + '"]:checked');
+        const sc = checked ? Number(checked.dataset.score || 0) : 0;
+        habitScoreSum += sc;
+        habitDetails[k] = {
+          text: checked ? checked.dataset.labelText : "",
+          score: sc
+        };
+      });
+
+      const knowledgeKeys = ["q8", "q9", "q10", "q11", "q12"];
+      let knowledgeScore = 0;
+      const knowledgeDetails = {};
+
+      knowledgeKeys.forEach((k) => {
+        const checked = document.querySelector('input[name="' + k + '"]:checked');
+        const isCorrect = checked ? checked.dataset.correct === "true" : false;
+        if (isCorrect) knowledgeScore++;
+        knowledgeDetails[k] = {
+          text: checked ? checked.dataset.labelText : "",
+          isCorrect
+        };
+      });
+
+      return {
+        gender: q1,
+        grade: q2,
+        q4Choice: q4,
+        q4FollowUp,
+        habitScoreSum,
+        habitAvg: habitScoreSum / 4,
+        habitDetails,
+        knowledgeScore,
+        knowledgeDetails
+      };
+    }
+
+    function validateAnswers(data) {
+      const missingCards = [];
+      for (let i = 1; i <= 12; i++) {
+        const qName = "q" + i;
+        const checked = document.querySelector('input[name="' + qName + '"]:checked');
+        if (!checked) {
+          missingCards.push(i);
+          document.getElementById("card-" + qName).classList.add("missing");
+        } else if (qName === "q4" && checked.value === "Yes" && !data.q4FollowUp) {
+          missingCards.push("4 (คำตอบเพิ่มเติม)");
+          document.getElementById("card-q4").classList.add("missing");
+        }
+      }
+
+      const alertBox = document.getElementById("alertBox");
+      if (missingCards.length > 0) {
+        alertBox.textContent = "กรุณาตอบคำถามให้ครบก่อนส่ง ข้อที่ยังไม่ครบ: ข้อ " + missingCards.join(", ");
+        alertBox.classList.add("show");
+        const firstMissingId = "card-q" + String(missingCards[0]).split(" ")[0];
+        document.getElementById(firstMissingId)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+
+      alertBox.classList.remove("show");
+      return true;
+    }
+
+    function buildLocalEvaluation(data) {
+      let spendingEval = "";
+      const hasImpulseQ4 = data.q4Choice === "Yes";
+
+      if (data.habitAvg >= 3.4 && !hasImpulseQ4) {
+        spendingEval =
+          "แนวโน้มการใช้เงินของคุณอยู่ในระดับดีมาก มีการวางแผน ควบคุมงบประมาณ และไม่เผลอใช้เงินก้อนสุดท้ายกับโปรโมชันระยะสั้นจนกระทบสิ่งจำเป็น " +
+          "แนวทางการพัฒนาต่อยอดคือ ลองกำหนดสัดส่วนเงินงอกเงยหรือเป้าหมายระยะยาวให้ชัดเจนขึ้น และทบทวนพฤติกรรมการใช้จ่ายเป็นรายเดือนเพื่อรักษามาตรฐานให้สม่ำเสมอแม้อยู่ในสถานการณ์ที่สิ่งเร้าเยอะขึ้น";
+      } else if (data.habitAvg >= 2.3) {
+        const q4Note = hasImpulseQ4
+          ? 'ในข้อ 4 คุณเลือกซื้อของราคา 39 บาทจากเงิน 40 บาท และระบุแนวทางรับมือเรื่องปากกาว่า: "' +
+            data.q4FollowUp +
+            '" ซึ่งสะท้อนว่าคุณมีวิธีแก้ปัญหาเฉพาะหน้า แต่การเหลือเงินติดตัวเพียง 1 บาทถือว่าปริ่มเกินไปหากเกิดเหตุฉุกเฉินกะทันหัน'
+          : "ในข้อ 4 คุณเลือกไม่ซื้อของที่ทำให้เงินติดตัวเหลือเพียง 1 บาท ถือเป็นการกันพื้นที่สำรองได้ดีในสถานการณ์เฉพาะหน้า";
+
+        spendingEval =
+          "แนวโน้มการใช้เงินของคุณมีพื้นฐานที่ดีหลายด้าน แต่ยังมีบางจุดที่อาจทำให้เงินตึงตัวหรือหลุดงบได้ง่าย เช่น การจดบันทึกที่ยังไม่สม่ำเสมอหรือการคล้อยตามบรรยากาศรอบข้าง " +
+          q4Note +
+          " จุดที่ควรเสริมคือ แยกงบค่าใช้จ่ายจำเป็นออกจากเงินตามใจตัวเองให้ชัดเจน และเว้นเงินกันชนไว้ก่อนตัดสินใจจ่ายรายการไม่เร่งด่วน";
+      } else {
+        spendingEval =
+          "คำเตือน: แนวโน้มการใช้เงินของคุณมีความเสี่ยงที่จะใช้เงินเกินตัวหรือเงินตึงมือในช่วงปลายรอบการใช้จ่าย รวมถึงการตัดสินใจซื้อตามอารมณ์หรือแรงกระตุ้นระยะสั้น " +
+          (hasImpulseQ4
+            ? 'โดยเฉพาะในข้อ 4 ที่เลือกใช้เงินเกือบทั้งหมดจนเหลือเพียง 1 บาท แม้จะมีคำตอบรับมือเรื่องปากกาว่า "' +
+              data.q4FollowUp +
+              '" แต่การปล่อยให้เงินสำรองเหลือน้อยเกินไปทำให้รับมือเหตุไม่คาดฝันได้ยาก '
+            : "") +
+          "ควรเริ่มเบรกการซื้อตามอารมณ์ กำหนดเพดานการใช้เงินต่อวัน/ต่อสัปดาห์ และกันเงินส่วนหนึ่งไว้ก่อนใช้จ่ายเสมอ";
+      }
+
+      let consistencyNote = "";
+      if (data.knowledgeScore >= 4 && data.habitAvg >= 3.0) {
+        consistencyNote =
+          "ความรู้ด้านการออมกับแนวโน้มการใช้เงินจริงของคุณสอดคล้องกันในทิศทางที่ดี คือเข้าใจหลักการและนำมาปรับใช้ได้จริง";
+      } else if (data.knowledgeScore >= 4 && data.habitAvg < 3.0) {
+        consistencyNote =
+          "คุณมีความรู้ด้านการออมค่อนข้างดี แต่แนวโน้มการใช้เงินจริงยังสวนทางกับหลักการที่รู้อยู่บ้าง (เช่น รู้หลักการออมแต่ยังใช้จ่ายตามอารมณ์หรือเหลือเงินน้อย) จึงควรเน้นการลงมือทำตามแผนให้สม่ำเสมอขึ้น";
+      } else if (data.knowledgeScore < 4 && data.habitAvg >= 3.0) {
+        consistencyNote =
+          "พฤติกรรมการใช้เงินในชีวิตจริงของคุณค่อนข้างระมัดระวัง แต่ยังควรเติมความเข้าใจด้านทฤษฎีการออม เช่น เงินเฟ้อ สัดส่วน 50/30/20 หรือความเสี่ยงและผลตอบแทน เพื่อวางแผนได้รอบด้านยิ่งขึ้น";
+      } else {
+        consistencyNote =
+          "ทั้งความรู้ด้านการออมและแนวโน้มการใช้เงินในชีวิตประจำวันยังต้องพัฒนาควบคู่กัน โดยเริ่มจากกติกาเล็ก ๆ ที่ทำได้จริงทุกวัน";
+      }
+
+      const savingsEval =
+        "คุณทำแบบทดสอบความรู้ด้านการออมได้ " +
+        data.knowledgeScore +
+        " จาก 5 คะแนน " +
+        consistencyNote +
+        "\n\nคำแนะนำ: แบ่งเงินออมทันทีที่ได้เงิน (ออมก่อนใช้) กันเงินสำรองฉุกเฉินแยกต่างหาก และประเมินความคุ้มค่าก่อนจ่ายเสมอ";
+
+      return { spendingEval, savingsEval };
+    }
+
+    async function callGeminiIfConfigured(data, fallback) {
+      if (!GEMINI_API_KEY) {
+        return fallback;
+      }
+
+      const userPayload = JSON.stringify(
+        {
+          gender: data.gender,
+          grade: data.grade,
+          q4Choice: data.q4Choice,
+          q4FollowUp: data.q4FollowUp,
+          habitScoreSum: data.habitScoreSum,
+          habitDetails: data.habitDetails,
+          knowledgeScore: data.knowledgeScore,
+          knowledgeDetails: data.knowledgeDetails
+        },
+        null,
+        2
+      );
+
+      const endpoint =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+        encodeURIComponent(GEMINI_API_KEY);
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: AI_SYSTEM_PROMPT }]
+          },
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: "ข้อมูลคำตอบของผู้ใช้:\n" + userPayload }]
+            }
+          ]
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error("Gemini API error");
+      }
+
+      const json = await response.json();
+      const rawText =
+        json?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+
+      if (!rawText) {
+        return fallback;
+      }
+
+      const cleanText = rawText.replace(MANDATORY_CLOSING, "").trim();
+      const splitMarker = "2.";
+      const idx = cleanText.indexOf(splitMarker);
+
+      if (idx > 0) {
+        return {
+          spendingEval: cleanText.slice(0, idx).trim(),
+          savingsEval: cleanText.slice(idx).trim()
+        };
+      }
+
+      return {
+        spendingEval: cleanText,
+        savingsEval: fallback.savingsEval
+      };
+    }
+
+    async function sendToGoogleSheet(payload) {
+      const statusEl = document.getElementById("syncStatus");
+      if (!GOOGLE_SCRIPT_URL) {
+        statusEl.textContent = "สถานะการบันทึกชีต: ยังไม่ได้ระบุ URL ของ Google Apps Script (แสดงผลบนหน้าจอเรียบร้อย)";
+        return;
+      }
+
+      statusEl.textContent = "กำลังส่งข้อมูลไปยัง Google Sheets...";
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = "บันทึกข้อมูลไปยัง Google Sheets เรียบร้อยแล้ว";
+      } catch (err) {
+        statusEl.textContent = "ไม่สามารถส่งข้อมูลไปยัง Google Sheets ได้ในขณะนี้";
+      }
+    }
+
+    function lockCurrentAttempt() {
+      hasSubmittedInCurrentAttempt = true;
+      const fieldset = document.getElementById("quizFieldset");
+      fieldset.classList.add("quiz-locked");
+      fieldset.disabled = true;
+
+      document.getElementById("submitBtn").disabled = true;
+      document.getElementById("submitBtn").textContent = "ส่งคำตอบในรอบนี้แล้ว";
+      document.getElementById("sampleBtn").disabled = true;
+      document.getElementById("lockBanner").classList.add("show");
+    }
+
+    function resetForNewAttempt() {
+      hasSubmittedInCurrentAttempt = false;
+      const fieldset = document.getElementById("quizFieldset");
+      fieldset.classList.remove("quiz-locked");
+      fieldset.disabled = false;
+
+      document.getElementById("quizForm").reset();
+      document.querySelectorAll(".q-card").forEach((c) => {
+        c.classList.remove("answered", "missing");
+      });
+      document.getElementById("q4FollowupBox").classList.remove("active");
+      document.getElementById("alertBox").classList.remove("show");
+      document.getElementById("lockBanner").classList.remove("show");
+      document.getElementById("resultSection").classList.remove("show");
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "ส่งคำตอบและให้ AI ประเมินผล";
+      document.getElementById("sampleBtn").disabled = false;
+
+      renderDynamicQuestions();
+      updateSelectionStylesAndProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function fillSampleAnswers() {
+      if (hasSubmittedInCurrentAttempt) return;
+
+      const pickByText = (qName, targetText) => {
+        const inputs = document.querySelectorAll('input[name="' + qName + '"]');
+        for (const inp of inputs) {
+          if (inp.value === targetText || inp.dataset.labelText === targetText) {
+            inp.checked = true;
+            break;
+          }
+        }
+      };
+
+      pickByText("q1", "หญิง");
+      pickByText("q2", "ม.5");
+      pickByText("q3", "ใช้จ่ายตามความจำเป็นเป็นหลัก และเหลือเท่าไหร่ค่อยเก็บ");
+      pickByText("q4", "Yes");
+      updateFollowupVisibility();
+      document.getElementById("q4FollowupInput").value =
+        "ไปขอแบ่งหมึกหรือยืมปากกาสำรองที่ห้องพักครู หรือขอถ่ายรูปชีตเพื่อนมาจดต่อให้ครบ";
+      pickByText("q5", "จดบ้างเป็นบางครั้ง โดยเฉพาะช่วงที่รู้สึกว่าใช้เงินเยอะ");
+      pickByText("q6", "พยายามคุมงบ แต่บางครั้งก็เผลอจ่ายเพิ่มตามบรรยากาศกลุ่ม");
+      pickByText("q7", "เก็บเงินบางส่วนร่วมกับรอโอกาสพิเศษหรือส่วนลด");
+      pickByText("q8", QUESTIONS_DATA.q8[0].text);
+      pickByText("q9", QUESTIONS_DATA.q9[0].text);
+      pickByText("q10", QUESTIONS_DATA.q10[0].text);
+      pickByText("q11", QUESTIONS_DATA.q11[0].text);
+      pickByText("q12", QUESTIONS_DATA.q12[1].text);
+
+      updateSelectionStylesAndProgress();
+    }
+
+    document.getElementById("quizForm").addEventListener("change", (e) => {
+      if (hasSubmittedInCurrentAttempt) return;
+      if (e.target && e.target.name === "q4") {
+        updateFollowupVisibility();
+      }
+      updateSelectionStylesAndProgress();
+    });
+
+    document.getElementById("q4FollowupInput").addEventListener("input", () => {
+      if (hasSubmittedInCurrentAttempt) return;
+      updateSelectionStylesAndProgress();
+    });
+
+    document.getElementById("sampleBtn").addEventListener("click", fillSampleAnswers);
+    document.getElementById("resetBtn").addEventListener("click", resetForNewAttempt);
+
+    document.getElementById("quizForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (hasSubmittedInCurrentAttempt) return;
+
+      const data = collectAnswers();
+      if (!validateAnswers(data)) return;
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "กำลังประมวลผล...";
+
+      const localEval = buildLocalEvaluation(data);
+      let finalEval = localEval;
+
+      try {
+        finalEval = await callGeminiIfConfigured(data, localEval);
+      } catch (err) {
+        finalEval = localEval;
+      }
+
+      document.getElementById("profileSummary").textContent =
+        "เพศ: " + data.gender + " | ระดับชั้น: " + data.grade + " | ข้อ 4: " + data.q4Choice;
+      document.getElementById("scoreChip").textContent =
+        "คะแนนความรู้การออม: " + data.knowledgeScore + " / 5";
+      document.getElementById("spendingEvalText").textContent = finalEval.spendingEval;
+      document.getElementById("savingsEvalText").textContent = finalEval.savingsEval;
+      document.getElementById("mandatoryClosingText").textContent = MANDATORY_CLOSING;
+
+      document.getElementById("resultSection").classList.add("show");
+      lockCurrentAttempt();
+
+      await sendToGoogleSheet({
+        timestamp: new Date().toISOString(),
+        gender: data.gender,
+        grade: data.grade,
+        q4Choice: data.q4Choice,
+        q4FollowUp: data.q4FollowUp || "-",
+        knowledgeScore: data.knowledgeScore,
+        habitScoreSum: data.habitScoreSum,
+        spendingEval: finalEval.spendingEval,
+        savingsEval: finalEval.savingsEval,
+        closingStatement: MANDATORY_CLOSING
+      });
+
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    renderDynamicQuestions();
+    updateSelectionStylesAndProgress();
+  </script>
+</body>
+</html>
